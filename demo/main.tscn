@@ -1,33 +1,34 @@
 [gd_scene format=3 uid="uid://dd3nr7m67hxi2"]
 
-[ext_resource type="Script" uid="uid://wjpxnhjlc5t" path="res://addons/actions_binder/ActionsBinder.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://h3strtkx8rhq" path="res://demo/character_body_2d.gd" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://p2geumgbwcp0" path="res://addons/actions_binder/ActionBindData.gd" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://r53uxfr8q2ex" path="res://addons/actions_binder/ActionsMap.gd" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://wjpxnhjlc5t" path="res://addons/actions_binder/ActionsBinder.gd" id="3_wrxtx"]
+[ext_resource type="Script" uid="uid://p2geumgbwcp0" path="res://addons/actions_binder/ActionBindData.gd" id="4_cqq71"]
 [ext_resource type="Texture2D" uid="uid://cocx8bkg4fmj1" path="res://demo/icon.svg" id="4_wrxtx"]
+[ext_resource type="Script" uid="uid://r53uxfr8q2ex" path="res://addons/actions_binder/ActionsMap.gd" id="5_d70j4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(128, 128)
 
-[sub_resource type="Resource" id="Resource_1bvp3"]
-script = ExtResource("2_h2yge")
+[sub_resource type="Resource" id="Resource_wrxtx"]
+script = ExtResource("4_cqq71")
 action_name = &"move_left"
 
-[sub_resource type="Resource" id="Resource_7mycd"]
-script = ExtResource("2_h2yge")
-action_name = &"move_up"
-
-[sub_resource type="Resource" id="Resource_272bh"]
-script = ExtResource("2_h2yge")
-action_name = &"move_down"
-
-[sub_resource type="Resource" id="Resource_lquwl"]
-script = ExtResource("2_h2yge")
+[sub_resource type="Resource" id="Resource_cqq71"]
+script = ExtResource("4_cqq71")
 action_name = &"move_right"
 
-[sub_resource type="Resource" id="Resource_5vw27"]
-script = ExtResource("3_1bvp3")
-actions = Array[ExtResource("2_h2yge")]([SubResource("Resource_1bvp3"), SubResource("Resource_7mycd"), SubResource("Resource_272bh"), SubResource("Resource_lquwl")])
+[sub_resource type="Resource" id="Resource_d70j4"]
+script = ExtResource("4_cqq71")
+action_name = &"move_up"
+
+[sub_resource type="Resource" id="Resource_7a6vi"]
+script = ExtResource("4_cqq71")
+action_name = &"move_down"
+
+[sub_resource type="Resource" id="Resource_au1l0"]
+script = ExtResource("5_d70j4")
+actions = Array[ExtResource("4_cqq71")]([SubResource("Resource_wrxtx"), SubResource("Resource_cqq71"), SubResource("Resource_d70j4"), SubResource("Resource_7a6vi")])
+metadata/_custom_type_script = "uid://r53uxfr8q2ex"
 
 [node name="Main" type="Node" unique_id=1332023423]
 
@@ -77,10 +78,9 @@ layout_mode = 1
 offset_right = 226.0
 offset_bottom = 235.0
 
-[node name="ActionsBinder" type="ScrollContainer" parent="ui/settings" unique_id=1011150950]
-custom_minimum_size = Vector2(0, 200)
+[node name="ActionsBinder" type="ScrollContainer" parent="ui/settings" unique_id=609942746]
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("1_ig7tw")
-actions = SubResource("Resource_5vw27")
+script = ExtResource("3_wrxtx")
+actions_map = SubResource("Resource_au1l0")
 metadata/_custom_type_script = "uid://wjpxnhjlc5t"

@@ -3,20 +3,20 @@
 class_name ActionsBinder
 extends ScrollContainer
 
-@export var save_path: String = "user://InputMAP/Map.tres"
+@export var save_path: String = "user://InputMap/map.tres"
 @export var cancel_binding_Key: Key = Key.KEY_ESCAPE
-@export var actions: ActionsMap = ActionsMap.new()
-@export_tool_button("update")
-var b = update
+@export var actions_map: ActionsMap
 @export_tool_button("load_user_actions")
 var a = load_actions
+@export_tool_button("update_visuals")
+var b = update
 
 var changed_actions: ActionsMap = ActionsMap.new()
 var user_actions: Array[StringName] = []
 
 var current_action: ActionBindData
 var current_button: Button
-var is_binding := false
+var is_binding:bool = false
 
 @onready var actions_binder_grid: GridContainer = GridContainer.new()
 
@@ -24,8 +24,8 @@ var is_binding := false
 func _ready() -> void:
 	add_child(actions_binder_grid)
 	actions_binder_grid.columns = 2
-	load_input_map()
-	show_actions()
+	print(load_input_map())
+	print(show_actions())
 
 
 func _input(event: InputEvent) -> void:
@@ -52,17 +52,17 @@ func _input(event: InputEvent) -> void:
 func load_actions() -> void:
 	InputMap.load_from_project_settings()
 	user_actions.clear()
-
+	
 	for action in InputMap.get_actions():
 		if action.contains("ui") or action.contains("spatial_editor"):
 			continue
 		user_actions.append(action)
 		var a: ActionBindData = ActionBindData.new()
 		a.action_name = action
-		var id: int = get_action_id(actions, a)
-		if id != -1: return
-		actions.actions.append(a)
-
+		var id: int = get_action_id(actions_map, a)
+		if id != -1: continue
+		actions_map.actions.append(a)
+	set("actions_map",actions_map.duplicate(true))
 
 func update():
 	if !Engine.is_editor_hint(): return
@@ -70,13 +70,14 @@ func update():
 	show_actions()
 
 
-func show_actions() -> void:
-	if !actions_binder_grid: return
-	if !actions.actions: return
+func show_actions() -> int:
+	if !actions_binder_grid: return 1
+	if !actions_map.actions: return 2
 	for child: Node in actions_binder_grid.get_children():
 		child.queue_free()
 
-	for action: ActionBindData in actions.actions:
+	for action: ActionBindData in actions_map.actions:
+		if action == null: continue
 		var label: Label = Label.new()
 		label.text = action.display_name if action.display_name != "" else action.action_name
 		actions_binder_grid.add_child(label)
@@ -85,6 +86,7 @@ func show_actions() -> void:
 		button.text = get_action_key_name(action)
 		button.pressed.connect(start_binding.bind(action, button))
 		actions_binder_grid.add_child(button)
+	return 0
 
 
 func get_action_key_name(action: ActionBindData) -> String:
@@ -145,12 +147,13 @@ func save_input_map():
 	ResourceSaver.save(changed_actions, save_path)
 
 
-func load_input_map():
+func load_input_map() -> int:
 	if not ResourceLoader.exists(save_path):
-		return
+		return 1
 	changed_actions = ResourceLoader.load(save_path)
 	if changed_actions == null:
-		return
+		return 0
 	for i: ActionBindData in changed_actions.actions:
 		if i.event != null:
 			rebind(i)
+	return 0
